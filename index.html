@@ -3422,7 +3422,7 @@ let sucks = [];
 const holeOf = k => { for (const o of bots) if (o.team === k && !o.dead) return o; return null; };
 function holeR(k){ const h = holeOf(k); return h ? (h.r || HOLE_R0) : HOLE_R0; }
 const BONUS_R0 = 28;      // ← TAILLE DU TROU AU DÉBUT DU BONUS (28 = comme au début d'un niveau ; 40 = plus gros d'emblée)
-const BONUS_GROW_K = 0,10; BONUS_GROW_MAX = 5; // ← VITESSE À LAQUELLE IL GROSSIT en avalant les pièces (0.08 : 10 pièces → ×1,45 ; 100 → ×3,5) ; GROW_MAX = taille maxi (Infinity = sans limite)
+const BONUS_GROW_K = 0.10; BONUS_GROW_MAX = 5; // ← VITESSE À LAQUELLE IL GROSSIT en avalant les pièces (0.08 : 10 pièces → ×1,45 ; 100 → ×3,5) ; GROW_MAX = taille maxi (Infinity = sans limite)
 const bonusGrow = () => Math.min(BONUS_GROW_MAX, 1 + BONUS_GROW_K * Math.pow((bonusGame && bonusGame.n) || 0, 0.75)); // grossit VITE (le chrono défile) : 10 pièces → ×1,45 ; 50 → ×2,5 ; 100 → ×3,5 ; 300 → ×6,8
 function holeTargetR(k){ // rayon visé : palier atteint + avancée dans la jauge en cours
   const T = TEAMS[k], n = T.lvl || 0, prog = Math.max(0, Math.min(1, ((T.coins || 0) - (T.lvlBase || 0) + (T.claimed || 0) / CLAIM_CELLS) / lvlNeed(n)));
