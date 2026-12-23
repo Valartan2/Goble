@@ -3422,7 +3422,7 @@ let sucks = [];
 const holeOf = k => { for (const o of bots) if (o.team === k && !o.dead) return o; return null; };
 function holeR(k){ const h = holeOf(k); return h ? (h.r || HOLE_R0) : HOLE_R0; }
 const BONUS_R0 = 28;      // ← TAILLE DU TROU AU DÉBUT DU BONUS (28 = comme au début d'un niveau ; 40 = plus gros d'emblée)
-const BONUS_GROW_K = 0.08, BONUS_GROW_MAX = Infinity; // ← VITESSE À LAQUELLE IL GROSSIT en avalant les pièces (0.08 : 10 pièces → ×1,45 ; 100 → ×3,5) ; GROW_MAX = taille maxi (Infinity = sans limite)
+const BONUS_GROW_K = 0.10, BONUS_GROW_MAX = Infinity; // ← VITESSE À LAQUELLE IL GROSSIT en avalant les pièces (0.08 : 10 pièces → ×1,45 ; 100 → ×3,5) ; GROW_MAX = taille maxi (Infinity = sans limite)
 const bonusGrow = () => Math.min(BONUS_GROW_MAX, 1 + BONUS_GROW_K * Math.pow((bonusGame && bonusGame.n) || 0, 0.75)); // grossit VITE (le chrono défile) : 10 pièces → ×1,45 ; 50 → ×2,5 ; 100 → ×3,5 ; 300 → ×6,8
 function holeTargetR(k){ // rayon visé : palier atteint + avancée dans la jauge en cours
   const T = TEAMS[k], n = T.lvl || 0, prog = Math.max(0, Math.min(1, ((T.coins || 0) - (T.lvlBase || 0) + (T.claimed || 0) / CLAIM_CELLS) / lvlNeed(n)));
@@ -4051,7 +4051,7 @@ const terrPct = k => { const v = Math.min(100, (TERR[k] || 0) / Math.max(1, DRAW
 // ================= BONUS DE FIN (façon Paper.io 2) =================
 // Tu finis 1er → « BONUS ! » : le dessin est vidé de son sable et couvert de pièces. Tu as BONUS_TIME secondes pour en avaler un max.
 // Parmi les pièces, quelques chronos donnent +BONUS_EXTRA secondes. Les pièces gagnées s'ajoutent à ta cagnotte (gardée sur l'appareil).
-const BONUS_GAME = true, BONUS_TIME = 10, BONUS_EXTRA = 2, BONUS_COIN_VALUE = 25, BONUS_CLOCKS = 10, BONUS_INTRO = 1.8;
+const BONUS_GAME = true, BONUS_TIME = 10, BONUS_EXTRA = 2, BONUS_COIN_VALUE = 25, BONUS_CLOCKS = 15, BONUS_INTRO = 1.8;
 const BONUS_EVERY_GAME = false;   // true : bonus à CHAQUE fin de partie (pas seulement si tu es 1er)
 const BONUS_ON_TERRITORY = false; // true : les pièces couvrent TON territoire → % du dessin couvert = % conquis (10 % conquis → 10 % du dessin en pièces)
 const BONUS_SMALL = 1, BONUS_BIG = 5, BONUS_BIG_SHARE = 0; // toutes les pièces du bonus valent 1 (plus de grosses pièces à 5) // petites pièces = 1, grosses = 5 ; 15 % de grosses
