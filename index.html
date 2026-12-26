@@ -3621,7 +3621,7 @@ function swallowDisk(b){
   if (eaten && !curTeam){ eatAcc += eaten; colorProgress(); }
   if (eaten){ islSeed(); b.pop = Math.min(1, (b.pop || 0) + eaten * 0.004); }
 }
-const HOLE_FREE = false; // ← true = AUCUNE limite pour ton trou : il se balade partout sur la carte (comme les clones), plus de bord du dessin
+const HOLE_FREE = true; // ← true = AUCUNE limite pour ton trou : il se balade partout sur la carte (comme les clones), plus de bord du dessin
 function stepHole(b, wvx, wvy, dt){ // déplace le trou actif ; il avale en chemin
   const free = HOLE_FREE && !b.team;
   const acc = Math.min(1, dt * 10);
